@@ -1,7 +1,12 @@
 # Sonomad
 ![Preview](https://i.imgur.com/A22jIkn.png)
 A web app for discovering music from around the world through an interactive 3D globe. Non-commercial university project that runs locally.
-
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6)
+![React](https://img.shields.io/badge/React-19-149ECA)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-0EA5E9)
+![Express](https://img.shields.io/badge/Express-5-404040)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16%2B-4169E1)
+![Architecture](https://img.shields.io/badge/Architecture-Client--server-success)
 ## Setup on Windows
 
 You need Node.js 24, Git and PostgreSQL 16 or newer. While installing PostgreSQL, choose a password for the user `postgres` and keep port 5432.
