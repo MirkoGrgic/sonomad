@@ -1,5 +1,5 @@
 # Sonomad
-
+![Preview](https://i.imgur.com/A22jIkn.png)
 A web app for discovering music from around the world through an interactive 3D globe. Non-commercial university project that runs locally.
 
 ## Setup on Windows
