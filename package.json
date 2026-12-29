@@ -1,0 +1,44 @@
+{
+  "name": "sonomad",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Discover music from around the world through an interactive 3D globe",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently --kill-others --names server,client \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "db:setup": "npm run db:setup -w server",
+    "db:migrate": "npm run db:migrate -w server --",
+    "db:seed": "npm run db:seed -w server",
+    "admin:create": "npm run admin:create -w server",
+    "typecheck": "concurrently --group npm:typecheck:*",
+    "typecheck:root": "tsc",
+    "typecheck:shared": "npm run typecheck -w shared",
+    "typecheck:server": "npm run typecheck -w server",
+    "typecheck:client": "npm run typecheck -w client",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:unit": "vitest run --project shared --project server --project client",
+    "test:integration": "vitest run --project integration",
+    "import": "npm run import -w server --"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}

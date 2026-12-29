@@ -1,0 +1,182 @@
+@import 'tailwindcss';
+
+/* Design tokens. Tailwind's own colours and sizes are removed. */
+@theme {
+  --color-*: initial;
+  --color-bg: #17343a;
+  --color-sea: #24505a;
+  --color-text: #f1f6f4;
+  --color-text-on-region: #0c1f24;
+  --color-land-neutral: #5c7d80;
+  /* The stripes of the start screen, from the approved sketch. */
+  --color-stripe-1: #8fa9a6;
+  --color-stripe-2: #64827f;
+  --color-stripe-3: #43615f;
+  /* The metals of the badges. */
+  --color-bronze: #c98652;
+  --color-silver: #c6d0d2;
+  --color-gold: #edbf45;
+
+  --font-*: initial;
+  --font-display: 'Big Shoulders Display', 'Noto Sans', sans-serif;
+  --font-body: 'Barlow', 'Noto Sans', sans-serif;
+
+  --text-*: initial;
+  --text-legal: 0.75rem;
+  --text-small: 0.875rem;
+  --text-base: 1rem;
+  --text-medium: 1.25rem;
+  --text-large: 1.5rem;
+  --text-title: 2.625rem;
+  --text-display: 4rem;
+
+  --radius-*: initial;
+  --shadow-*: initial;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+  }
+}
+
+/* The two colours swap while the pointer is over a button. The new one is pulled across from the
+   left, like the stripe that becomes the sidebar. `--face` and `--ink` come from the button. */
+@utility swap-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 2px solid var(--face);
+  background-color: var(--face);
+  color: var(--ink);
+  cursor: pointer;
+  transition: color 120ms 60ms;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--ink);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 220ms cubic-bezier(0.3, 0, 0.2, 1);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--face);
+    }
+
+    &:hover::before {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+}
+
+/* The sidebar has the colour of the region, and its stripes two darker shades of it. */
+@utility region-colors {
+  --shade-1: oklch(from var(--region) calc(l - 0.1) c h);
+  --shade-2: oklch(from var(--region) calc(l - 0.2) c h);
+}
+
+/* The button "Filters" grows into the menu, and the menu shrinks back into it. */
+@utility filter-menu {
+  clip-path: inset(0);
+  transition: clip-path 250ms cubic-bezier(0.3, 0, 0.2, 1);
+
+  @starting-style {
+    clip-path: inset(calc(100% - 44px) 0 0 calc(100% - var(--button-width)));
+  }
+
+  &.is-closed {
+    clip-path: inset(calc(100% - 44px) 0 0 calc(100% - var(--button-width)));
+  }
+}
+
+/* The heart fills from below when an artist is saved. */
+@utility heart-fill {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 300ms cubic-bezier(0.3, 0, 0.2, 1);
+
+  &.is-full {
+    clip-path: inset(0);
+  }
+}
+
+/* The list of collections grows out of its icon in the corner of the picture. */
+@utility collection-menu {
+  clip-path: inset(0);
+  transition: clip-path 250ms cubic-bezier(0.3, 0, 0.2, 1);
+
+  @starting-style {
+    clip-path: inset(0 0 100% calc(100% - 44px));
+  }
+
+  &.is-closed {
+    clip-path: inset(0 0 100% calc(100% - 44px));
+  }
+}
+
+/* The notice about a new badge is pulled out from the edge of the screen, and back. */
+@utility badge-notice {
+  clip-path: inset(0);
+  transform: translateX(0);
+  transition:
+    transform 400ms cubic-bezier(0.3, 0, 0.2, 1),
+    clip-path 400ms cubic-bezier(0.3, 0, 0.2, 1);
+
+  @starting-style {
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(100%);
+  }
+
+  &.is-closed {
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(100%);
+  }
+}
+
+/* The range input of the volume, in the style of the progress line. */
+@utility volume {
+  appearance: none;
+  height: 24px;
+  background: linear-gradient(currentColor, currentColor) 0 50% / var(--value) 4px no-repeat,
+    linear-gradient(var(--shade-1), var(--shade-1)) 0 50% / 100% 4px no-repeat;
+  cursor: pointer;
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 8px;
+    height: 20px;
+    background-color: currentColor;
+  }
+
+  &::-moz-range-thumb {
+    width: 8px;
+    height: 20px;
+    border: 0;
+    border-radius: 0;
+    background-color: currentColor;
+  }
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0ms !important;
+      transition-delay: 0ms !important;
+    }
+  }
+}

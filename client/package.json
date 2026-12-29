@@ -1,0 +1,48 @@
+{
+  "name": "@sonomad/client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc",
+    "build:map": "node scripts/buildMap.ts"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/big-shoulders-display": "^5.3.1",
+    "@fontsource/noto-sans": "^5.3.1",
+    "@sonomad/shared": "^0.1.0",
+    "@tabler/icons-react": "^3.61.0",
+    "@tanstack/react-query": "^5.108.9",
+    "flag-icons": "^7.9.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-globe.gl": "^2.38.0",
+    "react-router": "^8.5.5",
+    "three": "^0.188.0",
+    "topojson-client": "^3.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/geojson": "^7946.0.16",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@types/topojson-client": "^3.1.5",
+    "@types/topojson-server": "^3.0.4",
+    "@types/topojson-specification": "^1.0.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "jsdom": "^29.1.1",
+    "polygon-clipping": "^0.15.7",
+    "tailwindcss": "^4.3.5",
+    "topojson-server": "^3.0.1",
+    "vite": "^8.4.6",
+    "world-atlas": "^2.0.2",
+    "world-countries": "^5.1.0"
+  }
+}

@@ -1,0 +1,22 @@
+[
+  { "slug": "rock", "name": "Rock", "aliases": ["Alternative", "Adult Alternative", "Indie Rock", "Prog-Rock/Art Rock", "Rock & Roll"] },
+  { "slug": "metal", "name": "Metal", "aliases": ["Heavy Metal", "Death Metal/Black Metal", "Metalcore"] },
+  { "slug": "punk", "name": "Punk", "aliases": ["Hardcore"] },
+  { "slug": "pop", "name": "Pop", "aliases": ["Pop/Rock", "Adult Contemporary", "Vocal", "Vocal Pop"] },
+  { "slug": "electronic", "name": "Electronic", "aliases": ["Dance", "Electronica", "Dance & Electronic"] },
+  { "slug": "hip-hop", "name": "Hip hop", "aliases": ["Hip-Hop/Rap", "Hip-Hop", "Rap", "Underground Rap"] },
+  { "slug": "rnb-and-soul", "name": "R&B and soul", "aliases": ["R&B/Soul", "Soul", "R&B", "Contemporary R&B"] },
+  { "slug": "funk-and-disco", "name": "Funk and disco", "aliases": ["Funk"] },
+  { "slug": "jazz", "name": "Jazz", "aliases": ["Contemporary Jazz", "Vocal Jazz"] },
+  { "slug": "blues", "name": "Blues", "aliases": ["Contemporary Blues"] },
+  { "slug": "folk", "name": "Folk", "aliases": ["Singer/Songwriter", "Contemporary Folk", "Folk-Rock"] },
+  { "slug": "traditional", "name": "Traditional", "aliases": ["Traditional Folk"] },
+  { "slug": "classical", "name": "Classical", "aliases": ["Opera", "Orchestral", "Choral", "Chamber Music", "Classical Crossover"] },
+  { "slug": "country", "name": "Country", "aliases": ["Contemporary Country"] },
+  { "slug": "reggae-and-dub", "name": "Reggae and dub", "aliases": ["Reggae", "Dub"] },
+  { "slug": "latin", "name": "Latin", "aliases": ["Música tropical", "Urbano latino", "Música mexicana", "Pop Latino", "Brazilian"] },
+  { "slug": "african-popular", "name": "African popular", "aliases": ["African", "Afro-Pop", "Afro-Beat", "Afrobeats"] },
+  { "slug": "regional-pop", "name": "Regional pop", "aliases": ["J-Pop", "K-Pop", "Mandopop", "Cantopop/HK-Pop", "Turkish", "Arabic", "Russian", "Indian Pop", "Bollywood", "German Pop", "French Pop"] },
+  { "slug": "ambient-and-experimental", "name": "Ambient and experimental", "aliases": ["New Age", "Ambient", "Experimental"] },
+  { "slug": "religious", "name": "Religious", "aliases": ["Christian", "Christian & Gospel", "Gospel", "Praise & Worship", "Islamic", "Inspirational"] }
+]
